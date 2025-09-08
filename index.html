@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For You, With All My Heart</title>
+  <meta name="description" content="A small apology website with a blooming rose bouquet and a heartfelt letter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f14;           /* page background */
+      --card:#161622;         /* card background */
+      --accent:#ff4d6d;       /* rose / heart accent */
+      --accent-2:#ffd6e0;     /* soft accents */
+      --text:#ffffff;         /* main text */
+      --muted:#bdbdc7;        /* secondary text */
+      --glow: 0 0 30px rgba(255,77,109,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); background: radial-gradient(1200px 800px at 80% -10%, rgba(255,77,109,.12), transparent 60%), var(--bg);
+      font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.6;
+    }
+
+    .wrap{max-width:960px;margin:0 auto;padding:24px}
+
+    header{
+      text-align:center; padding:56px 12px 32px;
+    }
+    .title{
+      font-family:"Great Vibes", cursive; font-size:64px; letter-spacing:.5px; line-height:1.1; margin:0; color:#fff;
+      text-shadow:0 6px 20px rgba(255,77,109,.25);
+    }
+    .subtitle{color:var(--muted); margin-top:8px; font-weight:300}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,.45), var(--glow);
+      backdrop-filter: blur(8px);
+      border-radius:24px; padding:24px; overflow:hidden;
+    }
+
+    /* Bouquet */
+    .bouquet{
+      display:grid; gap:16px; grid-template-columns: repeat(4, minmax(0,1fr));
+      padding:24px; position:relative;
+    }
+    .stem{
+      display:flex; align-items:flex-end; justify-content:center; aspect-ratio:3/4;
+      border-radius:20px; background: rgba(255,255,255,.02);
+      border:1px dashed rgba(255,255,255,.07);
+      position:relative; overflow:hidden;
+      transform: translateY(20px) scale(.9); opacity:0;
+      animation: popIn .9s ease forwards; /* each delayed by inline style */
+    }
+    @keyframes popIn{to{transform:translateY(0) scale(1); opacity:1}}
+
+    /* Rose SVG styling */
+    .rose svg{width:76%; height:auto; filter: drop-shadow(0 8px 30px rgba(255,77,109,.35));}
+    .petal{ fill: var(--accent); }
+    .petal2{ fill: #ff7a8f; opacity:.9 }
+    .leaf{ fill: #27b27b; }
+    .stemline{ stroke:#1a7a56; stroke-width:3; }
+
+    .stem .msg{
+      position:absolute; bottom:10px; left:10px; right:10px; text-align:center;
+      font-size:14px; color:#fce8ee; opacity:.0; transform: translateY(10px);
+      transition: .4s ease;
+    }
+    .stem:hover .msg{opacity:1; transform: translateY(0)}
+
+    .bouquet-note{
+      text-align:center; font-size:14px; color:var(--muted); margin-top:4px;
+    }
+
+    /* Letter modal */
+    .actions{ display:flex; gap:12px; justify-content:center; margin:24px 0 8px }
+    .btn{
+      appearance:none; border:1px solid rgba(255,255,255,.14); background: linear-gradient(180deg, rgba(255,77,109,.18), rgba(255,77,109,.10));
+      color:#fff; padding:12px 18px; border-radius:999px; cursor:pointer; font-weight:600;
+      box-shadow: 0 10px 30px rgba(255,77,109,.25);
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); box-shadow: 0 16px 40px rgba(255,77,109,.35) }
+    .btn.secondary{ background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); }
+
+    dialog#letter{
+      width:min(720px, 96vw); border:1px solid rgba(255,255,255,.14); background: var(--card); color:#fff;
+      border-radius:20px; padding:0; overflow:hidden; box-shadow: 0 30px 100px rgba(0,0,0,.7), var(--glow);
+    }
+    dialog::backdrop{ background: rgba(8,8,12,.6) }
+
+    .letter-head{ padding:22px 22px 0; }
+    .letter-title{ font-family:"Great Vibes", cursive; font-size:42px; margin:0 0 6px }
+    .letter-sub{ color:var(--muted); margin:0 0 14px }
+
+    .letter-body{ padding:0 22px 22px; max-height:60vh; overflow:auto }
+    .typewriter{ white-space: pre-wrap; border-left:3px solid rgba(255,255,255,.12); padding:14px 16px; background: rgba(255,255,255,.02); border-radius:12px; }
+
+    .letter-foot{ display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid rgba(255,255,255,.08); padding:16px 18px }
+    .mini{ font-size:12px; color:var(--muted) }
+
+    /* CTA */
+    .cta{
+      margin: 28px auto 0; text-align:center; padding:24px; border-radius:20px; border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+    }
+    .cta h3{ margin:0 0 12px }
+
+    /* Heart confetti */
+    .heart{ position:fixed; top:-20px; font-size:20px; pointer-events:none; animation: fall 4s linear forwards }
+    @keyframes fall{ to{ transform: translateY(110vh) rotate(360deg); opacity:.9 } }
+
+    footer{ text-align:center; color:var(--muted); font-size:12px; padding:28px 0 40px }
+
+    /* Small */
+    @media (max-width:720px){
+      .bouquet{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .title{ font-size:46px }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="title">I’m Sorry, My Love</h1>
+      <p class="subtitle">These roses bloom with the words I wish I’d said sooner.</p>
+      <div class="actions">
+        <button class="btn" id="openLetter">Open My Letter</button>
+        <button class="btn secondary" id="playMusic">Play Music</button>
+      </div>
+      <audio id="bgm" preload="auto" loop>
+        <!-- Replace src with your own MP3 path or remove the audio section if you don't want music -->
+        <source src="Ed Sheeran - Perfect.mp3" type="audio/mpeg">
+      </audio>
+    </header>
+
+    <section class="card">
+      <div class="bouquet" id="bouquet">
+        <!-- 8 rose tiles; each reveals a mini apology when hovered -->
+      </div>
+      <p class="bouquet-note">Hover each rose to read a little piece of my apology 🌹</p>
+    </section>
+
+    <section class="cta">
+      <h3>Will you forgive me?</h3>
+      <div class="actions" style="margin:0;">
+        <button class="btn" id="yes">Yes 💖</button>
+        <button class="btn secondary" id="maybe">Maybe…</button>
+      </div>
+      <p id="ctaMsg" class="subtitle" style="margin-top:10px"></p>
+    </section>
+
+    <footer>
+      Made with love and sincerity.
+    </footer>
+  </div>
+
+  <!-- Letter Modal -->
+  <dialog id="letter">
+    <div class="letter-head">
+      <h2 class="letter-title">A Letter From My Heart</h2>
+      <p class="letter-sub">I wrote this because you deserve more than a text.</p>
+    </div>
+    <div class="letter-body">
+      <div id="letterText" class="typewriter"></div>
+    </div>
+    <div class="letter-foot">
+      <span class="mini">I’m learning, growing, and loving you better.</span>
+      <div style="display:flex; gap:10px">
+        <button class="btn secondary" id="closeLetter">Close</button>
+        <button class="btn" id="replay">Replay Typing</button>
+      </div>
+    </div>
+  </dialog>
+
+  <template id="roseTpl">
+    <div class="stem rose" style="animation-delay:VARms">
+      <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Stem -->
+        <line class="stemline" x1="60" y1="70" x2="60" y2="150" />
+        <ellipse class="leaf" cx="40" cy="110" rx="12" ry="6"/>
+        <ellipse class="leaf" cx="80" cy="120" rx="10" ry="5"/>
+        <!-- Rose head -->
+        <circle class="petal" cx="60" cy="50" r="26"/>
+        <path class="petal2" d="M60 26c10 0 24 10 22 22s-12 18-24 18-24-8-24-20 16-20 26-20z"/>
+        <circle class="petal" cx="50" cy="50" r="12"/>
+        <circle class="petal2" cx="70" cy="48" r="10"/>
+      </svg>
+      <div class="msg">MSG</div>
+    </div>
+  </template>
+
+  <script>
+    // ------- Bouquet Creation -------
+    const messages = [
+      "I spoke without thinking—I'm truly sorry.",
+      "You deserve gentleness. I'll be better.",
+      "I miss your smile more than anything.",
+      "Thank you for your patience with me.",
+      "I hate that I hurt you. Forgive me?",
+      "I’m listening—really listening—to you.",
+      "I choose us, today and every day.",
+      "You’re my favorite person. Always."
+    ];
+
+    const bouquet = document.getElementById('bouquet');
+    const roseTpl = document.getElementById('roseTpl').innerHTML;
+
+    messages.forEach((msg, i) => {
+      const html = roseTpl
+        .replace('VAR', 120 * i)
+        .replace('MSG', msg);
+      bouquet.insertAdjacentHTML('beforeend', html);
+    });
+
+    // ------- Letter Modal & Typewriter -------
+    const letter = document.getElementById('letter');
+    const openLetter = document.getElementById('openLetter');
+    const closeLetter = document.getElementById('closeLetter');
+    const replay = document.getElementById('replay');
+    const letterText = document.getElementById('letterText');
+
+    const apology = `My love,\n\nI’m sorry. I let my frustration speak louder than my heart, and I know that hurt you. You are the person I never want to lose.\n\nI promise to listen more, to be gentle with your feelings, and to show you through actions—not just words—how much you mean to me.\n\nIf you can forgive me, I will keep choosing us every day, and I will do better, for you and for us.\n\nWith all my love,\nYours.`;
+
+    function typeWriter(txt, speed=22){
+      letterText.textContent = '';
+      let i = 0;
+      const id = setInterval(() => {
+        letterText.textContent += txt.charAt(i);
+        i++;
+        if(i >= txt.length) clearInterval(id);
+      }, speed);
+    }
+
+    openLetter.addEventListener('click', () => { letter.showModal(); typeWriter(apology); });
+    closeLetter.addEventListener('click', () => letter.close());
+    replay.addEventListener('click', () => typeWriter(apology));
+
+    // Close on backdrop click
+    letter.addEventListener('click', (e)=>{ const d = e.target.closest('dialog'); if(!d) return; const r = d.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom){ d.close(); } });
+
+    // ------- Music Controls -------
+    const bgm = document.getElementById('bgm');
+    document.getElementById('playMusic').addEventListener('click', async () =>{
+      if(bgm.paused){
+        try{ await bgm.play(); }catch(err){ console.warn('Autoplay blocked; user must interact again.', err); }
+      } else { bgm.pause(); }
+    });
+
+    // ------- CTA + Heart Confetti -------
+    const yesBtn = document.getElementById('yes');
+    const maybeBtn = document.getElementById('maybe');
+    const ctaMsg = document.getElementById('ctaMsg');
+
+    yesBtn.addEventListener('click', () => {
+      ctaMsg.textContent = 'Thank you for giving us another chance. I won’t waste it.';
+      burstHearts();
+    });
+    maybeBtn.addEventListener('click', () => {
+      ctaMsg.textContent = 'Take your time. I’m here, ready to listen when you are.';
+    });
+
+    function burstHearts(count=28){
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = Math.random() > .5 ? '💖' : '💗';
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.animationDuration = (3 + Math.random()*2) + 's';
+        h.style.fontSize = (16 + Math.random()*18) + 'px';
+        document.body.appendChild(h);
+        setTimeout(()=>h.remove(), 5000);
+      }
+    }
+
+    // Optional: smooth scroll on hash links
+    document.addEventListener('click', (e)=>{
+      const a = e.target.closest('a[href^="#"]');
+      if(!a) return; e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+    })
+  </script>
+</body>
+</html>
